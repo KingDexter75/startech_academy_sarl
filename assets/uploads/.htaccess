@@ -1,0 +1,26 @@
+# ============================================================
+# Protections uploads : AUCUNE execution de code ici
+# ============================================================
+
+# Desactive les handlers PHP/Perl/Python/CGI
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .phar .pl .py .cgi .sh .asp .aspx
+RemoveType  .php .phtml .php3 .php4 .php5 .php7 .phar .pl .py .cgi .sh .asp .aspx
+
+# Interdit l'acces aux extensions executees
+<FilesMatch "\.(?i:php|phtml|phar|php3|php4|php5|php7|phps|pl|py|cgi|sh|asp|aspx)$">
+    Require all denied
+</FilesMatch>
+
+# Pas d'indexation
+Options -Indexes
+
+# Pas d'execution via AddHandler mal configure
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag engine off
+</IfModule>
